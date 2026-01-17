@@ -19,19 +19,15 @@ import random
 import time
 
 def generate_secret_number():
-    """Vytvoří unikátní 4místné číslo, které nezačíná nulou."""
     digits = list(range(10))
     random.shuffle(digits)
 
-    # První číslice nesmí být 0
     if digits[0] == 0:
-        # Pokud je na začátku 0, prohodíme ji s jiným prvkem
         digits[0], digits[1] = digits[1], digits[0]
 
     return "".join(map(str, digits[:4]))
 
 def validate_input(user_input):
-    """Zkontroluje, zda vstup splňuje všechna pravidla."""
     if not user_input.isdigit():
         print("Error: Input must contain only numbers.")
         return False
@@ -47,7 +43,6 @@ def validate_input(user_input):
     return True
 
 def get_rating(guesses):
-    """Vrátí hodnocení podle počtu pokusů."""
     if guesses <= 5:
         return "amazing"
     elif guesses <= 10:
@@ -84,7 +79,6 @@ def main():
             print(f"It took you {duration} seconds.")
             break
 
-        # Výpočet Bulls a Cows
         bulls = 0
         cows = 0
 
@@ -94,7 +88,6 @@ def main():
             elif user_input[i] in secret_number:
                 cows += 1
 
-        # Správné skloňování
         bull_word = "bull" if bulls == 1 else "bulls"
         cow_word = "cow" if cows == 1 else "cows"
 
